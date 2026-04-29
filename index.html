@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATERIA — 建築材料カラーパレット</title>
+  <meta name="description" content="建築・インテリアに使用される素材を色別に分類・整理したカラーパレット。タイル・フローリング・レンガ・石材など100点以上の建材を収録。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <div class="logo">
+        <span class="logo-main">MATERIA</span>
+        <span class="logo-sub">建築材料カラーパレット</span>
+      </div>
+
+      <!-- Right controls -->
+      <div class="header-right">
+
+        <!-- Search -->
+        <div class="search-wrap">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="素材名・メーカー・素材種別を検索…"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/>
+          </svg>
+        </div>
+
+        <!-- View toggle -->
+        <div class="view-toggle">
+          <span class="view-toggle-label">表示</span>
+          <button id="viewGrid" class="view-btn active" title="グリッド表示" aria-label="グリッド表示">
+            <!-- Grid icon -->
+            <svg width="14" height="14" viewBox="0 0 16 16">
+              <rect x="1" y="1" width="6" height="6" rx="1"/>
+              <rect x="9" y="1" width="6" height="6" rx="1"/>
+              <rect x="1" y="9" width="6" height="6" rx="1"/>
+              <rect x="9" y="9" width="6" height="6" rx="1"/>
+            </svg>
+          </button>
+          <button id="viewList" class="view-btn" title="リスト表示" aria-label="リスト表示">
+            <!-- List icon -->
+            <svg width="14" height="14" viewBox="0 0 16 16">
+              <rect x="1" y="2" width="14" height="3" rx="1"/>
+              <rect x="1" y="7" width="14" height="3" rx="1"/>
+              <rect x="1" y="12" width="14" height="3" rx="1"/>
+            </svg>
+          </button>
+        </div>
+
+      </div><!-- /header-right -->
+    </div><!-- /header-inner -->
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       STATS BAR
+  ══════════════════════════════════════════ -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-num" id="totalCount">—</span>
+        <span class="stat-label">素材</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">16</span>
+        <span class="stat-label">カラーグループ</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">9</span>
+        <span class="stat-label">カテゴリー</span>
+      </div>
+      <div class="stat-item" style="margin-left:auto">
+        <span class="stat-label">Data source :</span>
+        <a href="https://www.tecture.jp/building_materials" target="_blank" rel="noopener"
+           style="font-size:11px;color:var(--accent2);text-decoration:none;letter-spacing:0.04em;margin-left:6px;">
+          TECTURE ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       APP BODY  (sidebar + main)
+  ══════════════════════════════════════════ -->
+  <div class="app-body">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+
+      <!-- Color navigation -->
+      <p class="sidebar-title">カラー</p>
+      <nav class="color-nav" id="colorNav"></nav>
+
+      <div class="sidebar-sep"></div>
+
+      <!-- Category filters -->
+      <p class="filter-group-title">カテゴリー</p>
+      <div class="category-filters" id="catFilters"></div>
+
+    </aside>
+
+    <!-- ── Main content ── -->
+    <main class="main-area" id="mainArea">
+      <!-- Rendered by app.js -->
+    </main>
+
+  </div><!-- /app-body -->
+
+  <!-- ══════════════════════════════════════════
+       MODAL
+  ══════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="素材詳細">
+    <div class="modal" id="modal">
+
+      <!-- Material image (top) -->
+      <img id="modalImage" class="modal-image" src="" alt="" loading="lazy">
+
+      <div class="modal-body">
+
+        <!-- Color strip -->
+        <div class="modal-color-strip" id="modalStrip"></div>
+
+        <!-- Name & maker -->
+        <h2 class="modal-name" id="modalName"></h2>
+        <p class="modal-maker" id="modalMaker"></p>
+
+        <!-- HEX box -->
+        <div class="modal-hex-box">
+          <div class="modal-hex-swatch" id="modalHexSwatch"></div>
+          <div class="modal-hex-info">
+            <div class="modal-hex-label">COLOR HEX</div>
+            <div class="modal-hex-code" id="modalHexCode"></div>
+          </div>
+          <button class="modal-copy-btn" id="modalCopyBtn">コピー</button>
+        </div>
+
+        <!-- Specs grid -->
+        <div class="modal-specs">
+          <div class="modal-spec-item">
+            <span class="modal-spec-label">素材</span>
+            <span class="modal-spec-val" id="modalSpecMaterial"></span>
+          </div>
+          <div class="modal-spec-item">
+            <span class="modal-spec-label">カテゴリー</span>
+            <span class="modal-spec-val" id="modalSpecCategory"></span>
+          </div>
+          <div class="modal-spec-item">
+            <span class="modal-spec-label">カラー</span>
+            <span class="modal-spec-val" id="modalSpecColor"></span>
+          </div>
+          <div class="modal-spec-item">
+            <span class="modal-spec-label">サイズ</span>
+            <span class="modal-spec-val" id="modalSpecSize"></span>
+          </div>
+          <div class="modal-spec-item" style="grid-column: 1 / -1">
+            <span class="modal-spec-label">用途</span>
+            <span class="modal-spec-val" id="modalSpecUse"></span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="modal-actions">
+          <a class="modal-btn-primary" id="modalLink" href="#" target="_blank" rel="noopener">
+            TECTURE で見る →
+          </a>
+          <button class="modal-btn-primary" id="modalAddPalette" style="flex:0.6;background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--text-mid)">
+            ＋ パレット
+          </button>
+          <button class="modal-close" id="modalClose" aria-label="閉じる">✕</button>
+        </div>
+
+      </div><!-- /modal-body -->
+    </div><!-- /modal -->
+  </div><!-- /modal-backdrop -->
+
+  <!-- ══════════════════════════════════════════
+       PALETTE BAR (bottom)
+  ══════════════════════════════════════════ -->
+  <div class="palette-preview" id="paletteBar">
+    <span class="palette-title">MY PALETTE</span>
+    <div class="palette-swatches" id="paletteSwatches"></div>
+    <button class="palette-clear" id="paletteClear">クリア</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TOAST
+  ══════════════════════════════════════════ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ══════════════════════════════════════════
+       SCRIPTS  (data first, then app logic)
+  ══════════════════════════════════════════ -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
